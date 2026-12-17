@@ -89,8 +89,8 @@ body.cm-on,body.cm-on *{cursor:crosshair!important}body.cm-on .cm-toggle{cursor:
 .vtool{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .chip{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:3px 12px;font-size:12px}
 .chip.on{background:var(--btn);color:#fff;border-color:var(--btn)}
-.vlist{background:var(--bg);border:1px solid var(--soft-line);border-radius:4px;max-width:1100px}
-.vr{display:grid;grid-template-columns:20px 170px minmax(160px,1.2fr) minmax(200px,1.6fr) auto;gap:14px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--soft-line)}
+.vlist{background:var(--bg);border:1px solid var(--soft-line);border-radius:4px;max-width:1400px}
+.vr{display:grid;grid-template-columns:20px 70px 160px minmax(0,1.2fr) minmax(0,1.5fr) 150px 160px;gap:14px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--soft-line)}
 .vr:last-child{border-bottom:0}.vr.hd{background:var(--panel);font-weight:700;align-items:center}
 .vr.nv{background:var(--panel)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--btn);margin-top:3px}.vr.nv .dot{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--btn);width:12px;height:12px}
@@ -217,19 +217,19 @@ function renderList(){
 }
 /* Sample changesets, newest first. One changeset per file upload / synchronization. */
 var CH_COMBINE=[
- ['Oct 30, 2026 01:42 AM','Scheduled synchronization of source files','Beam_Model.dgn - 124 elements modified'],
- ['Oct 28, 2026 04:15 PM','Piping layout revised after clash review','Piping_Layout.dgn - 58 elements added, 12 removed'],
- ['Oct 24, 2026 10:03 AM','Structure updated for level 3 slab','Structure_L3.dgn - 203 elements modified'],
- ['Oct 17, 2026 02:37 PM','New equipment pad added','Equipment_Pads.dwg - 9 elements added'],
- ['Oct 09, 2026 09:20 AM','Seed file replaced with Texas State Plane coordinate system','Seed_TX83-NC.dgn - coordinate system changed'],
- ['Sep 29, 2026 11:48 AM','Initial combine of source files','Beam_Model.dgn, Piping_Layout.dgn - 1,846 elements added']
+ ['Oct 30, 2026 01:42 AM','Scheduled synchronization of source files','Beam_Model.dgn - 124 elements modified','System (scheduled sync)'],
+ ['Oct 28, 2026 04:15 PM','Piping layout revised after clash review','Piping_Layout.dgn - 58 elements added, 12 removed','Marcus Webb'],
+ ['Oct 24, 2026 10:03 AM','Structure updated for level 3 slab','Structure_L3.dgn - 203 elements modified','Priya Nair'],
+ ['Oct 17, 2026 02:37 PM','New equipment pad added','Equipment_Pads.dwg - 9 elements added','Tom Hughes'],
+ ['Oct 09, 2026 09:20 AM','Seed file replaced with Texas State Plane coordinate system','Seed_TX83-NC.dgn - coordinate system changed','Anita Rao'],
+ ['Sep 29, 2026 11:48 AM','Initial combine of source files','Beam_Model.dgn, Piping_Layout.dgn - 1,846 elements added','Anita Rao']
 ];
 function changesFor(id){
   var m=M[id],raw=id===3?CH_COMBINE:(function(){var f=m.name.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');return[
-   [(m.date||'Nov 27, 2025 03:13 PM'),'Source file synchronized',f+'.dgn - 37 elements modified'],
-   ['Nov 20, 2025 09:41 AM','Revision uploaded',f+'.dgn - 12 elements added, 3 removed'],
-   ['Nov 06, 2025 01:05 PM','Initial upload',f+'.dgn - 410 elements added']]})();
-  return raw.map(function(r,i){return{id:id+'-'+(raw.length-i),t:r[0],d:r[1],w:r[2]}});
+   [(m.date||'Nov 27, 2025 03:13 PM'),'Source file synchronized',f+'.dgn - 37 elements modified','Marcus Webb'],
+   ['Nov 20, 2025 09:41 AM','Revision uploaded',f+'.dgn - 12 elements added, 3 removed','Priya Nair'],
+   ['Nov 06, 2025 01:05 PM','Initial upload',f+'.dgn - 410 elements added','Anita Rao']]})();
+  return raw.map(function(r,i){return{id:id+'-'+(raw.length-i),vid:'V-'+('0'+(id+1)).slice(-2)+('0'+(raw.length-i)).slice(-2),t:r[0],d:r[1],w:r[2],u:r[3]}});
 }
 function nvOf(cid){return NV[cid]}
 function renderVersion(){
@@ -238,9 +238,9 @@ function renderVersion(){
    +'<div class="vtool" role="group" aria-label="Filter changes"><button class="chip'+(S.vf==='all'?' on':'')+'" data-vf="all" aria-pressed="'+(S.vf==='all')+'">All changes ('+all.length+')</button><button class="chip'+(S.vf==='named'?' on':'')+'" data-vf="named" aria-pressed="'+(S.vf==='named')+'">Named Versions only ('+named.length+')</button></div>';
   if(!all.length)h+='<div class="empty"><b>No changes yet</b>Changes appear here when a file is uploaded or synchronized into this iModel.</div>';
   else if(!rows.length)h+='<div class="empty"><b>No Named Versions yet</b>Use "Mark as Named Version" on a change to name it.</div>';
-  else h+='<div class="vlist" role="table" aria-label="Changes"><div class="vr hd" role="row"><span></span><span>Time</span><span>Description</span><span>What</span><span></span></div>'+rows.map(function(c){
+  else h+='<div class="vlist" role="table" aria-label="Changes"><div class="vr hd" role="row"><span></span><span>Version ID</span><span>Time</span><span>Description</span><span>What</span><span>Changed by</span><span></span></div>'+rows.map(function(c){
     var n=nvOf(c.id);
-    return'<div class="vr'+(n?' nv':'')+'" role="row"><span class="dot"></span><span>'+esc(c.t)+'</span><span>'+(n?'<span class="nvtag">Named Version: '+esc(n.name)+'</span><br>':'')+esc(c.d)+(n&&n.desc?'<small>'+esc(n.desc)+'</small>':'')+'</span><span>'+esc(c.w)+'</span>'
+    return'<div class="vr'+(n?' nv':'')+'" role="row"><span class="dot"></span><span><b>'+c.vid+'</b></span><span>'+esc(c.t)+'</span><span>'+(n?'<span class="nvtag">Named Version: '+esc(n.name)+'</span><br>':'')+esc(c.d)+(n&&n.desc?'<small>'+esc(n.desc)+'</small>':'')+'</span><span>'+esc(c.w)+'</span><span>'+esc(c.u)+'</span>'
      +'<span class="vact">'+(n?'<button class="btn ghost sm" data-rename="'+c.id+'">Rename</button><button class="btn ghost sm" data-unname="'+c.id+'">Remove Named Version</button>':'<button class="btn ghost sm" data-mark="'+c.id+'">Mark as Named Version</button>')+'</span></div>'}).join('')+'</div>';
   $('page').innerHTML=h;
 }
