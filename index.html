@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferrovail iModel Attribute change Detection - Manage iModel</title>
+<style>
+:root{--bg:#fff;--panel:#f3f3f3;--block:#e2e2e2;--bar:#cfcfcf;--line:#3a3a3a;--soft-line:#bdbdbd;--fg:#1f1f1f;--muted:#7a7a7a;--btn:#636363;--sel:#dcdcdc;--alert:#c62828;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--panel);color:var(--fg);font-family:var(--font);font-size:13px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--line);outline-offset:1px}
+svg{display:block}.ico{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+a{color:var(--fg)}
+.app{display:grid;grid-template-rows:48px minmax(0,1fr);height:100%}
+.top{display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--line);min-width:0}
+.logo{width:26px;height:26px;border:2px solid var(--line);border-radius:4px;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.brand{font-size:15px;white-space:nowrap}
+.div{width:1px;height:28px;background:var(--soft-line)}
+.xbox{position:relative;background:var(--panel);border:1px solid var(--line);flex:none}
+.xbox:before,.xbox:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px))}
+.xbox:after{transform:scaleX(-1)}
+.proj{display:flex;flex-direction:column;line-height:1.25;white-space:nowrap}.proj small{color:var(--muted);font-size:11px}
+.tag{border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:10px;font-weight:700;background:var(--bg);white-space:nowrap}
+.sp{flex:1}
+.tb{width:34px;height:34px;border:1px solid var(--line);border-radius:4px;background:var(--bg);display:grid;place-items:center;padding:0;flex:none}
+.tb.on{background:var(--sel)}
+.sw{display:flex;align-items:center;gap:8px;font-size:11px;white-space:nowrap}
+.sw i{width:30px;height:16px;border:1px solid var(--line);border-radius:9px;position:relative;background:var(--bg)}
+.sw i:after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--btn)}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+.relctl{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;white-space:nowrap}
+.main{display:grid;grid-template-columns:76px minmax(0,1fr);min-height:0}
+.rail{background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}
+.rail .add{margin:10px auto;width:28px;height:28px;border:1px solid var(--line);border-radius:4px;background:var(--btn);color:#fff;font-size:18px;flex:none}
+.rail button.it{border:0;border-top:1px solid var(--soft-line);background:none;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;border-left:3px solid transparent;flex:none}
+.rail button.it.on{background:var(--block);border-left-color:var(--line);font-weight:700}
+.rail .bot{margin-top:auto}
+.page{overflow:auto;padding:20px 24px 40px;min-width:0}
+.page h1{margin:6px 0 18px;font-size:22px;font-weight:500}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.btn{background:var(--btn);color:#fff;border:1px solid var(--btn);border-radius:4px;padding:8px 14px}
+.btn.ghost{background:var(--bg);color:var(--fg);border-color:var(--line)}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:0 10px;height:36px;width:240px}
+.search input{border:0;outline:0;background:none;width:100%}
+.vm{display:flex}.vm .tb{border-radius:0}.vm .tb:first-child{border-radius:4px 0 0 4px}.vm .tb:last-child{border-radius:0 4px 4px 0;border-left:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--soft-line);border-radius:4px;display:flex;flex-direction:column;position:relative;min-height:280px}
+.thumb{height:128px;background:var(--panel);display:grid;place-items:center;position:relative;border-bottom:1px solid var(--soft-line);border-radius:4px 4px 0 0}
+.thumb.img{background:repeating-linear-gradient(45deg,var(--block) 0 8px,var(--panel) 8px 16px)}
+.thumb .comp{position:absolute;right:6px;bottom:6px;background:var(--btn);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:2px}
+.cb{padding:12px 14px;flex:1;min-width:0}
+.cb h3{margin:0 0 6px;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb p{margin:0;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.foot{border-top:2px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.foot.ok{border-top-color:var(--line)}.foot.info{border-top-color:var(--soft-line)}.foot.bad{border-top-color:var(--alert)}
+.foot.bad .st{color:var(--alert)}
+.foot a.rep{color:var(--alert);text-decoration:underline}.foot.ok a,.foot.info a{color:var(--fg)}
+.si{flex:none}
+.dots{position:absolute;right:8px;bottom:42px;width:28px;height:22px;border:0;background:none;border-radius:4px;display:grid;place-items:center;padding:0;z-index:2}
+.dots:hover,.dots[aria-expanded=true]{background:var(--sel)}
+.menu{position:absolute;right:6px;bottom:20px;min-width:176px;background:var(--bg);border:1px solid var(--line);border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:20;padding:4px 0}
+.menu button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:8px 14px;text-align:left}
+.menu button:hover,.menu button:focus-visible{background:var(--sel)}
+.list{background:var(--bg);border:1px solid var(--soft-line);border-radius:4px}
+.lr{display:grid;grid-template-columns:44px minmax(160px,1.3fr) minmax(120px,2fr) 170px 32px;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--soft-line);position:relative}
+.lr:last-child{border-bottom:0}.lr.hd{font-weight:700;background:var(--panel)}
+.lr .thumb{height:36px;width:44px;border:1px solid var(--soft-line);border-radius:3px}
+.lr .nm{display:flex;gap:8px;align-items:center;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lr .ds{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .stt{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.lr .stt.bad{color:var(--alert)}
+.lr .dots{position:static}
+.lr .menu{right:10px;top:34px;bottom:auto}
+.empty{text-align:center;color:var(--muted);padding:60px 0}.empty b{display:block;color:var(--fg);font-size:14px;margin-bottom:4px}
+.crumb{margin-bottom:6px}.crumb a{text-decoration:underline}
+.ph{border:1px dashed var(--muted);border-radius:4px;background:var(--bg);padding:48px 24px;text-align:center;color:var(--muted);max-width:760px}
+.ph b{display:block;color:var(--fg);font-size:15px;margin-bottom:6px}
+.rel{display:none;margin-left:6px;font-style:normal;font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;border:1px dotted var(--muted);color:var(--muted);background:var(--block)}
+body.rel-on .rel{display:inline-block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--fg);color:#fff;border-radius:4px;padding:9px 14px;display:flex;gap:14px;align-items:center;z-index:9500;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.toast button{background:none;border:0;color:#fff;text-decoration:underline;padding:0}
+.cm-toggle{position:fixed;bottom:10px;right:30px;z-index:9000;padding:4px 12px;border-radius:16px;font-size:12px;border:1px solid var(--line);background:var(--bg)}
+.cm-toggle.on{background:var(--btn);color:#fff}
+.cm-hl{position:fixed;display:none;z-index:8999;pointer-events:none;outline:2px solid var(--line);background:rgba(0,0,0,.08)}
+body.cm-on,body.cm-on *{cursor:crosshair!important}body.cm-on .cm-toggle{cursor:pointer!important}
+@media print{.cm-toggle,.cm-hl{display:none!important}}
+@media (max-width:900px){.lr{grid-template-columns:44px 1fr 32px}.lr .ds,.lr .stt{display:none}.lr.hd{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo">B</div><span class="brand">Infrastructure Cloud</span><span class="div"></span>
+    <i class="xbox" style="width:26px;height:20px"></i>
+    <div class="proj"><span>BTS25 Tech Summit - BIC Facilities</span><small>BTS25 Tech Summit - BIC Facilities</small></div>
+    <span class="tag">PROJECT</span>
+    <button class="tb" data-na="1" aria-label="Favourite" style="border:0"><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></svg></button>
+    <div class="sp"></div>
+    <label class="relctl" title="Small tags on the features show which release they belong to"><input type="checkbox" id="relOn"><span>Release markers</span></label>
+    <button class="sw" data-na="1" style="border:0;background:none">Try Work Centers navigation <i></i></button>
+    <button class="tb" data-na="1" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></button>
+    <button class="tb" data-na="1" aria-label="Apps"><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
+    <button class="tb" data-na="1" aria-label="Help" style="border-radius:50%"><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17v.5"/></svg></button>
+    <div class="avatar" aria-label="Account">JR</div>
+  </header>
+  <div class="main">
+    <nav class="rail" id="rail" aria-label="Main"></nav>
+    <section class="page" id="page" tabindex="-1"></section>
+  </div>
+</div>
+<button type="button" class="cm-toggle" id="cmToggle" aria-pressed="false" title="Leave feedback on this prototype">Comment</button>
+<div class="cm-hl" id="cmHl"></div>
+<script>
+(function(){
+'use strict';
+var I={
+ home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',work:'<rect x="3" y="7" width="18" height="12" rx="1"/><path d="M9 7V5h6v2"/>',
+ docs:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',deliv:'<rect x="3" y="5" width="18" height="14"/><path d="M3 5l9 8 9-8"/>',
+ map:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ imodel:'<path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="8.5" r="1" fill="#3a3a3a"/><path d="M12 11.5v5M9.8 14.5l2.2 2.2 2.2-2.2"/>',
+ review:'<rect x="4" y="3" width="16" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/>',sched:'<rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h8M8 17h4"/>',
+ dash:'<path d="M4 20h16M7 20v-8M12 20V6M17 20v-5"/>',carbon:'<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>',std:'<rect x="5" y="3" width="14" height="18"/><path d="M9 8h6M9 12h6"/>',
+ copilot:'<path d="M4 4h16v12H10l-4 4v-4H4z"/><path d="M12 7l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>',
+ admin:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/>',
+ content:'<path d="M8 3h9v14H8zM5 7v14h9"/>',version:'<path d="M9 4v16M15 4v16M4 9h16M4 15h16"/>',ifc:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+ edit:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',key:'<circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5L20 3M16 7l3 3"/>',trash:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>',
+ ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',bang:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+ dots:'<circle cx="5" cy="12" r="1.6" fill="#3a3a3a"/><circle cx="12" cy="12" r="1.6" fill="#3a3a3a"/><circle cx="19" cy="12" r="1.6" fill="#3a3a3a"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" fill="#3a3a3a"/><rect x="13" y="4" width="7" height="7" fill="#3a3a3a"/><rect x="4" y="13" width="7" height="7" fill="#3a3a3a"/><rect x="13" y="13" width="7" height="7" fill="#3a3a3a"/>',
+ lst:'<path d="M4 6h16M4 12h16M4 18h16" stroke-width="2.4"/>',search:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',back:'<path d="M15 5l-7 7 7 7"/>'};
+function svg(k,s,extra){return'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" class="ico si" '+(extra||'')+'>'+I[k]+'</svg>'}
+var RAIL=[['Home','home'],['Work','work'],['Documents','docs'],['Deliverables','deliv'],['Map','map'],['iModels','imodel'],['Review Hub','review'],['Schedule','sched'],['Dashboard','dash'],['Carbon Analysis','carbon'],['Project Standards','std']];
+/* s: ok = Updated/Completed, warn = completed with issues, abort, fail, ftr = failed to transform, none = no content */
+var M=[
+ ['Beam Model of Stateplane','',1,0,'u','Oct 16, 2026 09:06 PM'],
+ ['Building','',0,0,'abort'],
+ ['ClashModel_Piping_Structure','Clash iModel made from combining two files and a seed file',0,1,'warn'],
+ ['COmbine moddel','',1,0,'c','Oct 30, 2026 01:42 AM'],
+ ['Combined iMOdel','',0,0,'none'],
+ ['Combined Model test','',1,0,'ftr'],
+ ['Composite Data Center','Composite of Building 03 with a GeoSpatial iModel',1,1,'u','Nov 27, 2025 11:18 PM'],
+ ['Composite_Construction','Composite of 4D Synchro model with Geo Survey model to add geo location',1,1,'u','Dec 02, 2025 11:53 AM'],
+ ['Construction_SurveyPoint','Composite source Geo Location Model for the zero origin 4D Synchro construction model',0,0,'c','Dec 02, 2025 11:41 AM'],
+ ['Data Center - Geo_SeedFile','Source for Composite Data Center - Geo Seed File using Texas State Plane TX83-NC',0,0,'c','Nov 27, 2025 10:15 PM'],
+ ['Data Center Bldg 03 - No Coordinate ...','Source for Composite Data Center- Building 03 with no coordinate system',0,1,'c','Nov 27, 2025 03:11 PM'],
+ ['Data Center Revit Files','Example of publishing Revit Files using a DWG seed file',0,1,'fail'],
+ ['DataCenter - Laminar','',0,0,'warn'],
+ ['Event Based composite','',0,0,'none'],
+ ['GeoTest_StatePlane','Example of publishing a single DGN Data Center Building 03 using a Texas State plane coordinate system specified in MicroStatio...',0,1,'c','Jun 08, 2026 04:01 PM'],
+ ['GeoTest_SurveyPoint','Example of publishing a single DGN Data Center Building 03 using a monument placemark lat/long survey point specified i...',0,1,'c','Nov 27, 2025 03:13 PM'],
+ ['iModel by Connections','',0,0,'none'],
+ ['India CRS Check','',0,0,'none'],
+ ['OrphanedGeometry','',0,0,'warn'],
+ ['Platisghtn','',0,0,'none'],
+ ['Precheck','',0,0,'none']
+].map(function(r,i){return{id:i,name:r[0],desc:r[1],comp:!!r[2],img:!!r[3],s:r[4],date:r[5]||''}});
+var MENU=[['Manage content','content'],['Manage version','version'],['Export to IFC','ifc'],['Edit','edit'],['Set Access','key'],['Delete','trash']];
+var S={view:'grid',q:'',menu:null,page:'list',sel:null};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(m){var o=document.querySelector('.toast');if(o)o.remove();var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3200)}
+function status(m){
+  var rep=' <span>-</span> <a href="#" class="rep" data-na="1">View report</a>';
+  switch(m.s){
+   case'u':return{c:'ok',i:'ok',t:'Updated on: '+m.date};
+   case'c':return{c:'ok',i:'ok',t:'Completed on: '+m.date};
+   case'warn':return{c:'ok',i:'ok',t:'Completed with issues',r:rep};
+   case'abort':return{c:'bad',i:'x',t:'Aborted',r:rep};
+   case'fail':return{c:'bad',i:'bang',t:'Failed',r:rep};
+   case'ftr':return{c:'bad',i:'bang',t:'Failed to transform'};
+   default:return{c:'info',i:'info',t:'No content'};
+  }
+}
+function menuHtml(m){return'<div class="menu" role="menu" aria-label="Actions for '+esc(m.name)+'">'+MENU.map(function(x){return'<button role="menuitem" data-act="'+x[0]+'" data-id="'+m.id+'">'+svg(x[1],16)+x[0]+(x[0]==='Manage version'?'<i class="rel">TBD</i>':'')+'</button>'}).join('')+'</div>'}
+function dotsBtn(m){return'<button class="dots" data-dots="'+m.id+'" aria-label="More actions for '+esc(m.name)+'" aria-haspopup="menu" aria-expanded="'+(S.menu===m.id)+'">'+svg('dots',18)+'</button>'}
+function thumb(m){return'<div class="thumb'+(m.img?' img':'')+'">'+(m.img?'':svg('imodel',56,'style="stroke-width:1.2"'))+(m.comp?'<span class="comp">COMPOSITE</span>':'')+'</div>'}
+function filtered(){var q=S.q.trim().toLowerCase();return M.filter(function(m){return!q||(m.name+' '+m.desc).toLowerCase().indexOf(q)>=0})}
+function renderRail(){
+  $('rail').innerHTML='<button class="add" data-na="1" aria-label="Create">+</button>'+RAIL.map(function(r){
+    var on=r[0]==='iModels';return'<button class="it'+(on?' on':'')+'" '+(on?'data-home="1" aria-current="page"':'data-na="1"')+'>'+svg(r[1],22)+r[0]+'</button>'}).join('')
+   +'<button class="it bot" data-na="1">'+svg('copilot',22)+'Bentley Copilot</button><button class="it" data-na="1">'+svg('admin',22)+'Administration</button>';
+}
+function renderList(){
+  var ms=filtered(),h='<h1>Manage iModel</h1><div class="bar"><button class="btn" data-na="1">Create iModel &nbsp;&#9662;</button><span class="sp"></span>'
+   +'<label class="search">'+svg('search',16)+'<input type="text" id="q" placeholder="Search..." aria-label="Search iModels" value="'+esc(S.q)+'"></label>'
+   +'<span class="vm" role="group" aria-label="View mode"><button class="tb'+(S.view==='grid'?' on':'')+'" data-view="grid" aria-pressed="'+(S.view==='grid')+'" aria-label="Grid view">'+svg('grid',18)+'</button><button class="tb'+(S.view==='list'?' on':'')+'" data-view="list" aria-pressed="'+(S.view==='list')+'" aria-label="List view">'+svg('lst',18)+'</button></span></div>';
+  if(!ms.length)h+='<div class="empty"><b>No iModels match "'+esc(S.q)+'"</b>Try a different search.</div>';
+  else if(S.view==='grid')h+='<div class="grid">'+ms.map(function(m){var s=status(m);
+    return'<article class="card">'+thumb(m)+'<div class="cb"><h3 title="'+esc(m.name)+'">'+esc(m.name)+'</h3>'+(m.desc?'<p>'+esc(m.desc)+'</p>':'')+'</div>'+dotsBtn(m)+(S.menu===m.id?menuHtml(m):'')
+     +'<div class="foot '+s.c+'">'+svg(s.i,16,s.c==='bad'?'style="stroke:var(--alert)"':'')+'<span class="st">'+s.t+'</span>'+(s.r||'')+'</div></article>'}).join('')+'</div>';
+  else h+='<div class="list" role="table"><div class="lr hd" role="row"><span></span><span>Name</span><span>Description</span><span>Status</span><span></span></div>'+ms.map(function(m){var s=status(m);
+    return'<div class="lr" role="row">'+thumb(m).replace('<span class="comp">COMPOSITE</span>','')+'<span class="nm"><b style="font-weight:500">'+esc(m.name)+'</b>'+(m.comp?' <span class="tag">COMPOSITE</span>':'')+'</span><span class="ds">'+esc(m.desc)+'</span><span class="stt'+(s.c==='bad'?' bad':'')+'">'+svg(s.i,16,s.c==='bad'?'style="stroke:var(--alert)"':'')+s.t+(s.r||'')+'</span><span>'+dotsBtn(m)+'</span>'+(S.menu===m.id?menuHtml(m):'')+'</div>'}).join('')+'</div>';
+  $('page').innerHTML=h;
+}
+function renderVersion(){
+  var m=M[S.sel];
+  $('page').innerHTML='<div class="crumb"><a href="#" data-home="1">'+'&larr; Manage iModel</a></div><h1>Manage version - '+esc(m.name)+'<i class="rel">TBD</i></h1>'
+   +'<div class="ph"><b>Attribute change detection</b>The attribute change detection capability will be added next.</div>';
+}
+function render(){renderRail();if(S.page==='version'&&M[S.sel])renderVersion();else renderList()}
+function go(page,id){
+  S.page=page;S.sel=id==null?null:id;S.menu=null;
+  var h=page==='version'?'#version/'+id:'#';
+  if(location.hash!==h&&!(h==='#'&&!location.hash))history.pushState(null,'',h==='#'?location.pathname+location.search:h);
+  render();$('page').scrollTop=0;
+}
+function fromHash(){
+  var m=/^#version\/(\d+)$/.exec(location.hash);
+  if(m&&M[+m[1]]){S.page='version';S.sel=+m[1]}else{S.page='list';S.sel=null}
+  S.menu=null;render();
+}
+document.addEventListener('click',function(e){
+  var t=e.target;if(!(t instanceof Element)||t.closest('#cmToggle'))return;
+  var a=t.closest('[data-na]');if(a){e.preventDefault();S.menu=null;toast('Not part of this prototype yet');if(S.page==='list')renderList();return}
+  if(t.closest('[data-home]')){e.preventDefault();go('list');return}
+  var v=t.closest('[data-view]');if(v){S.view=v.dataset.view;S.menu=null;renderList();return}
+  var d=t.closest('[data-dots]');if(d){var id=+d.dataset.dots;S.menu=S.menu===id?null:id;renderList();var b=document.querySelector('.menu button');if(b&&S.menu!==null)b.focus();return}
+  var act=t.closest('[data-act]');if(act){
+    if(act.dataset.act==='Manage version')go('version',+act.dataset.id);
+    else{S.menu=null;renderList();toast('Not part of this prototype yet')}
+    return}
+  if(S.menu!==null){S.menu=null;renderList()}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&S.menu!==null&&!cmOn){var id=S.menu;S.menu=null;renderList();var b=document.querySelector('[data-dots="'+id+'"]');if(b)b.focus()}
+});
+document.addEventListener('input',function(e){
+  if(e.target.id==='q'){S.q=e.target.value;S.menu=null;var p=e.target.selectionStart;renderList();var n=$('q');n.focus();n.setSelectionRange(p,p)}
+});
+document.addEventListener('change',function(e){if(e.target.id==='relOn')document.body.classList.toggle('rel-on',e.target.checked)});
+window.addEventListener('popstate',fromHash);
+
+/* ---- Comment mode: click an element to open a prefilled GitHub issue ---- */
+var REPO='JoshuaRanjitE/ferrovail-imodel-attribute-change-detection',cmOn=false,hl=$('cmHl'),tg=$('cmToggle');
+function selOf(el){var parts=[],c=el;
+  while(c&&c!==document.body&&parts.length<6){
+    if(c.id){parts.unshift('#'+c.id);break}
+    var p=c.tagName.toLowerCase(),cl=[].slice.call(c.classList).slice(0,2);if(cl.length)p+='.'+cl.join('.');
+    var par=c.parentElement;if(par){var same=[].filter.call(par.children,function(x){return x.tagName===c.tagName});if(same.length>1)p+=':nth-of-type('+(same.indexOf(c)+1)+')'}
+    parts.unshift(p);c=par}
+  return parts.join(' > ')}
+function screenName(){return S.page==='version'&&M[S.sel]?'Manage version - '+M[S.sel].name:'Manage iModel ('+S.view+' view'+(S.q?', search "'+S.q+'"':'')+')'}
+function issueUrl(el,e){
+  var txt=(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,120),lab=el.getAttribute('aria-label')||el.getAttribute('title')||'',scr=screenName();
+  var body=['## Feedback','<!-- Describe what should change or what is unclear -->','','','## Context (auto-captured)','- **Screen:** '+scr,'- **Element text:** '+(txt||'(none)')+(lab?' (label: '+lab+')':''),'- **Selector:** `'+selOf(el)+'`','- **Click position:** x='+Math.round(e.clientX)+', y='+Math.round(e.clientY),'- **Viewport:** '+innerWidth+'x'+innerHeight,'- **Prototype:** '+location.href].join('\n');
+  var q=new URLSearchParams({title:'[Feedback] '+scr.split(' (')[0]+': '+(txt||lab||el.tagName.toLowerCase()).slice(0,60),body:body,labels:'prototype-feedback'});
+  return'https://github.com/'+REPO+'/issues/new?'+q.toString()}
+function ign(t){return!(t instanceof Element)||!!t.closest('#cmToggle,#cmHl')}
+function cmMove(e){if(ign(e.target)){hl.style.display='none';return}var r=e.target.getBoundingClientRect();hl.style.cssText='display:block;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px'}
+function cmSwallow(e){if(!ign(e.target)){e.preventDefault();e.stopPropagation()}}
+function cmClick(e){if(ign(e.target))return;e.preventDefault();e.stopPropagation();window.open(issueUrl(e.target,e),'_blank','noopener')}
+function cmKey(e){if(e.key==='Escape'){e.stopPropagation();setCm(false)}}
+var SW=['mousedown','mouseup','pointerdown','pointerup','dblclick','contextmenu'];
+function setCm(on){
+  if(on===cmOn)return;cmOn=on;document.body.classList.toggle('cm-on',on);tg.classList.toggle('on',on);tg.setAttribute('aria-pressed',on);tg.textContent=on?'Commenting\u2026 (Esc)':'Comment';
+  var f=on?'addEventListener':'removeEventListener';
+  document[f]('mousemove',cmMove,true);document[f]('click',cmClick,true);document[f]('keydown',cmKey,true);SW.forEach(function(n){document[f](n,cmSwallow,true)});
+  if(!on)hl.style.display='none'}
+tg.addEventListener('click',function(){setCm(!cmOn)});
+fromHash();
+})();
+</script>
+</body>
+</html>
