@@ -115,7 +115,61 @@ body.cm-on,body.cm-on *{cursor:crosshair!important}body.cm-on .cm-toggle{cursor:
 .muted{color:var(--muted)}
 .vr.sel-able{cursor:pointer}.vr.sel-able:hover{background:var(--panel)}.vr.cur{background:var(--sel);box-shadow:inset 3px 0 0 var(--line)}
 @media (max-width:1500px){.vr{grid-template-columns:20px 70px 150px minmax(0,1fr)!important}.vr>span:nth-child(5),.vr>span:nth-child(6){display:none}}
-@media (max-width:1000px){.vpane{grid-template-columns:1fr}.vdet{position:static}.vsum{grid-template-columns:repeat(2,1fr)}}@media print{.cm-toggle,.cm-hl{display:none!important}}
+@media (max-width:1000px){.vpane{grid-template-columns:1fr}.vdet{position:static}.vsum{grid-template-columns:repeat(2,1fr)}}.vwrap{max-width:1700px}
+.vhead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:6px 0 14px}.vhead h1{margin:0;flex:1;min-width:260px}
+.seg{display:flex;align-items:center;gap:8px}.seg .sb{display:flex}
+.seg button{border:1px solid var(--line);background:var(--bg);padding:5px 14px}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}.seg button+button{border-left:0}.seg button.on{background:var(--btn);color:#fff}
+.vsum{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
+.vsum small{display:block}
+.card2{background:var(--bg);border:1px solid var(--soft-line);border-radius:4px;padding:12px 14px;margin-bottom:14px}
+.card2 h3{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:6px}
+.tlh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.tlh h3{margin:0}
+.tl{position:relative;height:120px;border-bottom:1px solid var(--line);margin:22px 8px 0}
+.tlb{position:absolute;bottom:0;width:16px;transform:translateX(-50%);background:var(--btn);border:1px solid var(--line);border-bottom:0;border-radius:2px 2px 0 0;padding:0}
+.tlb.cur{background:var(--fg);outline:2px solid var(--line);outline-offset:2px}
+.tlb .fl{position:absolute;left:50%;top:-20px;transform:translateX(-30%)}
+.tlx{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:4px 8px 0}
+.vflags{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.fchip{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:3px 10px;font-size:12px}.fchip.al{border-color:var(--alert);color:var(--alert)}
+.ftag{border:1px solid var(--line);border-radius:3px;padding:0 5px;font-size:10px;margin-left:6px;white-space:nowrap}.ftag.al{border-color:var(--alert);color:var(--alert)}
+.aib{border:1px dashed var(--line);border-radius:4px;background:var(--panel);padding:10px 12px;margin:10px 0}
+.aih{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.aitag{border:1px solid var(--line);border-radius:3px;background:var(--bg);font-size:10px;font-weight:700;padding:0 5px}
+.aif{color:var(--muted);font-size:11px;margin-top:6px}
+.aioff{border:1px dashed var(--soft-line);border-radius:4px;color:var(--muted);padding:8px 12px;margin:8px 0}
+.facts{margin:0;padding-left:18px}.facts li{margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.cards .card2{margin-bottom:0}.cards+.card2{margin-top:14px}
+.brow{display:grid;grid-template-columns:110px 1fr 56px;gap:8px;align-items:center;margin:5px 0}.brow b{text-align:right;font-weight:600}
+.bar2{display:block;height:10px;border:1px solid var(--line);border-radius:2px;background:var(--bg);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--btn)}
+.bar2 i.ad,.mini .ad{background:var(--fg)}.bar2 i.md,.mini .md{background:repeating-linear-gradient(45deg,var(--fg) 0 2px,var(--bg) 2px 4px)}.bar2 i.rm,.mini .rm{background:var(--bar)}
+.mini{display:flex;height:8px;width:100%;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--bg);margin-bottom:2px}.mini i{display:block}
+.asks{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.askrow{display:flex;gap:8px}.askrow input{flex:1;border:1px solid var(--line);border-radius:4px;padding:6px 9px}
+.cbar{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:8px 12px;margin-bottom:14px}.cbar.muted{border-color:var(--soft-line)}
+.pick{display:flex;gap:16px;flex-wrap:wrap}.pick label{display:flex;align-items:center;gap:8px;font-weight:600}.pick select{border:1px solid var(--line);border-radius:4px;padding:6px 9px;background:var(--bg);font-weight:400}
+.cmpgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:16px;align-items:start}
+.vpane{grid-template-columns:minmax(0,1fr) 400px}
+.vC{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.cr{display:grid;grid-template-columns:24px 16px 66px 140px minmax(0,1.5fr) 110px minmax(0,1.1fr) 120px;gap:12px;align-items:start;padding:10px 12px;border-bottom:1px solid var(--soft-line)}
+.cr:last-child{border-bottom:0}.cr.hd{background:var(--panel);font-weight:700;align-items:center}
+.cr.sel-able,.cr[data-cur]{cursor:pointer}.cr[data-cur]:hover{background:var(--panel)}.cr.cur{background:var(--sel);box-shadow:inset 3px 0 0 var(--line)}
+.cr.nv{background:var(--panel)}.cr.cur.nv{background:var(--sel)}.cr.hit{outline:2px dashed var(--line);outline-offset:-3px}
+.cr input[type=checkbox]{margin:2px 0 0}
+.vtabs{display:flex;gap:4px;border-bottom:1px solid var(--soft-line);margin:12px 0 0}.vtabs button{border:0;background:none;padding:8px 10px;border-bottom:2px solid transparent;color:var(--muted)}.vtabs button.on{color:var(--fg);font-weight:700;border-bottom-color:var(--line)}
+.vbox{position:relative;height:190px;background:repeating-linear-gradient(45deg,var(--block) 0 8px,var(--panel) 8px 16px);border:1px solid var(--line);border-radius:4px}
+.vb{position:absolute;font-size:10px;padding:1px 3px;overflow:hidden;white-space:nowrap;border:1px solid var(--soft-line);background:var(--bg);color:var(--muted);text-align:left;border-radius:2px}
+.vb.added{background:var(--fg);color:#fff;border-color:var(--fg)}
+.vb.modified{background:repeating-linear-gradient(45deg,#fff 0 3px,#cfcfcf 3px 6px);color:var(--fg);border-color:var(--line)}
+.vb.removed{background:var(--bg);border:2px dashed var(--line);color:var(--fg);text-decoration:line-through}
+.vb.hl{outline:3px solid var(--line);outline-offset:2px;z-index:2}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:11px;align-items:center}.legend .vb{position:static;display:inline-block;width:18px;height:10px;padding:0;margin-right:4px;vertical-align:middle}
+.sugrow{display:flex;align-items:center;gap:10px}
+.vdet{max-height:none}
+@media (max-width:1500px){.cr{grid-template-columns:24px 16px 66px 120px minmax(0,1fr) 100px}.cr>span:nth-child(7),.cr>span:nth-child(8){display:none}.vpane{grid-template-columns:minmax(0,1fr) 360px}}
+@media (max-width:1200px){.vC{grid-template-columns:1fr}.cmpgrid{grid-template-columns:1fr}}
+@media (max-width:1000px){.vpane{grid-template-columns:1fr}}
+.vC .cr{grid-template-columns:24px 16px 66px minmax(0,1fr)}.vC .cr>span:nth-child(4),.vC .cr>span:nth-child(6),.vC .cr>span:nth-child(7),.vC .cr>span:nth-child(8){display:none}
+@media print{.cm-toggle,.cm-hl{display:none!important}}
 @media (max-width:900px){.lr{grid-template-columns:44px 1fr 32px}.lr .ds,.lr .stt{display:none}.lr.hd{display:none}}
 </style>
 </head>
@@ -128,6 +182,7 @@ body.cm-on,body.cm-on *{cursor:crosshair!important}body.cm-on .cm-toggle{cursor:
     <span class="tag">PROJECT</span>
     <button class="tb" data-na="1" aria-label="Favourite" style="border:0"><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></svg></button>
     <div class="sp"></div>
+    <label class="relctl" title="Debug: simulates the project-level AI setting to demo with and without AI. Not part of the feature."><input type="checkbox" id="aiOn"><span>AI features (debug)</span></label>
     <label class="relctl" title="Small tags on the features show which release they belong to"><input type="checkbox" id="relOn"><span>Release markers</span></label>
     <button class="sw" data-na="1" style="border:0;background:none">Try Work Centers navigation <i></i></button>
     <button class="tb" data-na="1" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" class="ico"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></button>
@@ -188,7 +243,7 @@ var M=[
  ['Precheck','',0,0,'none']
 ].map(function(r,i){return{id:i,name:r[0],desc:r[1],comp:!!r[2],img:!!r[3],s:r[4],date:r[5]||''}});
 var MENU=[['Manage content','content'],['Manage version','version'],['Export to IFC','ifc'],['Edit','edit'],['Set Access','key'],['Delete','trash']];
-var S={view:'grid',q:'',menu:null,page:'list',sel:null,vf:'all',cur:null},NV={};
+var S={view:'grid',q:'',menu:null,page:'list',sel:null,vf:'all',cur:null,layout:'A',range:'all',tab:'Overview',af:{types:{added:1,modified:1,removed:1},attr:'',q:''},tick:[],cmpOpen:false,hl:null,ai:false,ask:null,hits:[],cf:null,ct:null,sug:null},NV={};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(m,undo){var o=document.querySelector('.toast');if(o)o.remove();var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');var s=document.createElement('span');s.textContent=m;t.appendChild(s);var tm=setTimeout(function(){t.remove()},undo?6000:3200);if(undo){var b=document.createElement('button');b.type='button';b.textContent='Undo';b.addEventListener('click',function(){clearTimeout(tm);t.remove();undo()});t.appendChild(b)}document.body.appendChild(t)}
@@ -225,45 +280,257 @@ function renderList(){
     return'<div class="lr" role="row">'+thumb(m).replace('<span class="comp">COMPOSITE</span>','')+'<span class="nm"><b style="font-weight:500">'+esc(m.name)+'</b>'+(m.comp?' <span class="tag">COMPOSITE</span>':'')+'</span><span class="ds">'+esc(m.desc)+'</span><span class="stt'+(s.c==='bad'?' bad':'')+'">'+svg(s.i,16,s.c==='bad'?'style="stroke:var(--alert)"':'')+s.t+(s.r||'')+'</span><span>'+dotsBtn(m)+'</span>'+(S.menu===m.id?menuHtml(m):'')+'</div>'}).join('')+'</div>';
   $('page').innerHTML=h;
 }
-/* Sample changesets, newest first. One changeset per file upload / synchronization. */
-var CH_COMBINE=[
- ['Oct 30, 2026 01:42 AM','Scheduled synchronization of source files','Beam_Model.dgn - 124 elements modified','System (scheduled sync)'],
- ['Oct 28, 2026 04:15 PM','Piping layout revised after clash review','Piping_Layout.dgn - 58 elements added, 12 removed','Marcus Webb'],
- ['Oct 24, 2026 10:03 AM','Structure updated for level 3 slab','Structure_L3.dgn - 203 elements modified','Priya Nair'],
- ['Oct 17, 2026 02:37 PM','New equipment pad added','Equipment_Pads.dwg - 9 elements added','Tom Hughes'],
- ['Oct 09, 2026 09:20 AM','Seed file replaced with Texas State Plane coordinate system','Seed_TX83-NC.dgn - coordinate system changed','Anita Rao'],
- ['Sep 29, 2026 11:48 AM','Initial combine of source files','Beam_Model.dgn, Piping_Layout.dgn - 1,846 elements added','Anita Rao']
+/* ---- Sample data: one stable set of changesets per iModel (oldest first) ---- */
+var NA='\u2014',ARW=' \u2192 ';
+var ELS=[{n:'Beam B-101',x:6,y:12,w:32,h:16},{n:'Slab S-03',x:44,y:10,w:48,h:20},{n:'Pipe PW-110',x:6,y:42,w:42,h:8},{n:'Manhole MH-3',x:56,y:40,w:16,h:16},{n:'Pad EP-2',x:78,y:40,w:14,h:16},{n:'Column C-12',x:10,y:62,w:12,h:26},{n:'Duct D-5',x:30,y:70,w:36,h:9},{n:'Seed marker SM-1',x:72,y:68,w:20,h:14}];
+var TRM={3:['TRM-014 (issued Oct 12, 2026)','TRM-021 (draft)']};
+var DAT_COMB=[
+ ['Sep 29, 2026 11:48 AM','Initial combine of source files','Beam_Model.dgn, Piping_Layout.dgn - 1,846 elements added','Anita Rao',32,1846,0,0,0,{Structural:1010,Piping:836},[[0,'Revision',NA,'P01'],[1,'Status',NA,'WIP'],[2,'Diameter (mm)',NA,'300']]],
+ ['Oct 09, 2026 09:20 AM','Seed file replaced with Texas State Plane coordinate system','Seed_TX83-NC.dgn - coordinate system changed','Anita Rao',22,0,312,0,312,{Survey:312},[[7,'Coordinate system','Local grid','Texas SP TX83-NC'],[0,'Revision','P01','P02'],[1,'Status','WIP','Shared']]],
+ ['Oct 17, 2026 02:37 PM','New equipment pad added','Equipment_Pads.dwg - 9 elements added','Tom Hughes',14,9,0,0,0,{Equipment:9},[[4,'Fire rating',NA,'EI 30'],[4,'Suitability',NA,'S1'],[0,'Revision','P02','P03']]],
+ ['Oct 24, 2026 10:03 AM','Structure updated for level 3 slab','Structure_L3.dgn - 203 elements modified','Priya Nair',7,0,203,0,0,{Structural:203},[[1,'Material','Concrete C30','Concrete C40'],[1,'Level','L2','L3'],[5,'Suitability','S1','S2'],[0,'Revision','P03','P04']]],
+ ['Oct 28, 2026 04:15 PM','Piping layout revised after clash review','Piping_Layout.dgn - 58 elements added, 46 removed','Marcus Webb',3,58,0,46,0,{Piping:104},[[2,'Diameter (mm)','300','375'],[3,'Cover level (m)',NA,'12.40'],[6,'Supplier','Ferrovail Ltd',NA],[0,'Revision','P04','P05']]],
+ ['Oct 30, 2026 01:42 AM','Scheduled synchronization of source files','Beam_Model.dgn - 124 elements modified','System (scheduled sync)',1,0,124,0,124,{Structural:124},[[0,'Section','UB 254','UB 305'],[5,'Status','Shared','Accepted'],[0,'Revision','P05','P06']]]
 ];
-function changesFor(id){
-  var m=M[id],raw=id===3?CH_COMBINE:(function(){var f=m.name.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');return[
-   [(m.date||'Nov 27, 2025 03:13 PM'),'Source file synchronized',f+'.dgn - 37 elements modified','Marcus Webb'],
-   ['Nov 20, 2025 09:41 AM','Revision uploaded',f+'.dgn - 12 elements added, 3 removed','Priya Nair'],
-   ['Nov 06, 2025 01:05 PM','Initial upload',f+'.dgn - 410 elements added','Anita Rao']]})();
-  return raw.map(function(r,i){return{id:id+'-'+(raw.length-i),vid:'V-'+('0'+(id+1)).slice(-2)+('0'+(raw.length-i)).slice(-2),t:r[0],d:r[1],w:r[2],u:r[3]}});
+function dataFor(id){
+  if(id===3)return DAT_COMB;
+  var m=M[id],f=m.name.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  return[
+   ['Nov 06, 2025 01:05 PM','Initial upload',f+'.dgn - 410 elements added','Anita Rao',22,410,0,0,0,{Structural:410},[[0,'Revision',NA,'P01'],[1,'Status',NA,'WIP'],[3,'Material',NA,'Steel']]],
+   ['Nov 20, 2025 09:41 AM','Revision uploaded',f+'.dgn - 12 elements added, 3 removed','Priya Nair',8,12,0,3,0,{Structural:15},[[0,'Revision','P01','P02'],[3,'Cover level (m)',NA,'12.40'],[6,'Supplier','Ferrovail Ltd',NA]]],
+   [m.date||'Nov 27, 2025 03:13 PM','Source file synchronized',f+'.dgn - 37 elements modified','Marcus Webb',1,0,37,0,0,{Structural:37},[[0,'Revision','P02','P03'],[1,'Status','WIP','Shared'],[5,'Suitability','S1','S2']]]
+  ];
+}
+var CACHE={};
+function chg(id){
+  if(CACHE[id])return CACHE[id];
+  var list=dataFor(id).map(function(r,k){
+    var rows=r[10].map(function(x){return{el:x[0],attr:x[1],b:x[2],f:x[3],type:x[2]===NA?'added':(x[3]===NA?'removed':'modified')}});
+    return{id:id+'-'+(k+1),vid:'V-'+('0'+(id+1)).slice(-2)+('0'+(k+1)).slice(-2),k:k,rev:'P0'+(k+1),t:r[0],d:r[1],w:r[2],u:r[3],ago:r[4],a:r[5],m:r[6],r:r[7],sc:r[8],cats:r[9],rows:rows,size:r[5]+r[6]+r[7],first:k===0};
+  });
+  CACHE[id]=list.reverse();return CACHE[id];
 }
 function nvOf(cid){return NV[cid]}
-function renderVersion(){
-  var m=M[S.sel],all=changesFor(S.sel),named=all.filter(function(c){return nvOf(c.id)}),rows=S.vf==='named'?named:all,st=status(m);
-  var cur=all.filter(function(c){return c.id===S.cur})[0]||null;
-  var h='<div class="vwrap"><div class="crumb"><a href="#" data-home="1">&larr; Manage iModel</a></div><h1>Manage version - '+esc(m.name)+'<i class="rel">TBD</i></h1>'
-   +'<div class="vsum" role="group" aria-label="iModel summary"><div><small>Status</small><b>'+esc(st.t)+'</b></div><div><small>Changes</small><b>'+all.length+'</b></div><div><small>Named Versions</small><b>'+named.length+'</b></div><div><small>Last change</small><b>'+(all.length?esc(all[0].t):'&mdash;')+'</b></div></div>'
-   +'<div class="vtool" role="group" aria-label="Filter changes"><button class="chip'+(S.vf==='all'?' on':'')+'" data-vf="all" aria-pressed="'+(S.vf==='all')+'">All changes ('+all.length+')</button><button class="chip'+(S.vf==='named'?' on':'')+'" data-vf="named" aria-pressed="'+(S.vf==='named')+'">Named Versions only ('+named.length+')</button></div><div class="vpane"><div>';
-  if(!all.length)h+='<div class="empty"><b>No changes yet</b>Changes appear here when a file is uploaded or synchronized into this iModel.</div>';
-  else if(!rows.length)h+='<div class="empty"><b>No Named Versions yet</b>Select a change and use "Mark as Named Version" to name it.</div>';
-  else h+='<div class="vlist" role="table" aria-label="Changes"><div class="vr hd" role="row"><span></span><span>Version ID</span><span>Time</span><span>Description</span><span>What</span><span>Changed by</span></div>'+rows.map(function(c){
-    var n=nvOf(c.id);
-    return'<div class="vr sel-able'+(n?' nv':'')+(cur&&cur.id===c.id?' cur':'')+'" role="row" tabindex="0" data-cur="'+c.id+'" aria-selected="'+(!!cur&&cur.id===c.id)+'"><span class="dot"></span><span><b>'+c.vid+'</b></span><span>'+esc(c.t)+'</span><span>'+(n?'<span class="nvtag">Named Version: '+esc(n.name)+'</span><br>':'')+esc(c.d)+'</span><span>'+esc(c.w)+'</span><span>'+esc(c.u)+'</span></div>'}).join('')+'</div>';
-  h+='</div><aside class="vdet" aria-label="Change details">';
-  if(!cur)h+='<div class="empty" style="padding:40px 12px"><b>Select a change to see details</b>Click a row in the list.</div>';
-  else{
-    var n2=nvOf(cur.id);
-    h+='<h2>'+cur.vid+'</h2>'+(n2?'<span class="nvtag">Named Version: '+esc(n2.name)+'</span>':'<span class="muted">Not a Named Version</span>')
-     +'<dl><dt>Time</dt><dd>'+esc(cur.t)+'</dd><dt>Description</dt><dd>'+esc(cur.d)+'</dd><dt>What</dt><dd>'+esc(cur.w)+'</dd><dt>Changed by</dt><dd>'+esc(cur.u)+'</dd>'+(n2&&n2.desc?'<dt>Named Version description</dt><dd>'+esc(n2.desc)+'</dd>':'')+'</dl>'
-     +'<div class="vact">'+(n2?'<button class="btn ghost sm" data-rename="'+cur.id+'">Rename</button><button class="btn ghost sm" data-unname="'+cur.id+'">Remove Named Version</button>':'<button class="btn sm" data-mark="'+cur.id+'">Mark as Named Version</button>')+'</div>';
+function num(n){return n.toLocaleString('en-US')}
+function sum(l){var s={n:l.length,a:0,m:0,r:0};l.forEach(function(c){s.a+=c.a;s.m+=c.m;s.r+=c.r});return s}
+function aggCats(l){var o={};l.forEach(function(c){Object.keys(c.cats).forEach(function(k){o[k]=(o[k]||0)+c.cats[k]})});return o}
+function topKey(o){var b=null;Object.keys(o).forEach(function(k){if(b===null||o[k]>o[b])b=k});return b}
+function byId(all,id){return all.filter(function(c){return c.id===id})[0]||null}
+function lastNvIdx(all){for(var i=0;i<all.length;i++)if(NV[all[i].id])return i;return-1}
+function sinceNv(all){var i=lastNvIdx(all);return all.slice(0,i<0?all.length:i)}
+function seenN(id){return id===3?2:1}
+function inRange(c){return S.range==='all'||c.ago<=(S.range==='7d'?7:30)}
+function medianSize(all){var a=all.map(function(c){return c.size}).sort(function(x,y){return x-y});return a[Math.floor(a.length/2)]}
+function flagsOf(c){
+  var f=[];
+  if(!c.first&&c.size>=150)f.push({k:'large',s:'Large change',t:'Large change ('+num(c.size)+' elements)',al:false});
+  if(c.r>=40)f.push({k:'del',s:'Many deletions',t:'Many deletions ('+c.r+' elements removed)',al:true});
+  if(c.sc>=50)f.push({k:'status',s:'Status on many',t:'Status changed on '+c.sc+' elements',al:true});
+  return f;
+}
+function cmpOf(all,x,y){
+  var lo=x.k<y.k?x:y,hi=x.k<y.k?y:x,map={},order=[],rows=[];
+  var chs=all.filter(function(c){return c.k>lo.k&&c.k<=hi.k}).sort(function(p,q){return p.k-q.k});
+  chs.forEach(function(c){c.rows.forEach(function(r){var key=r.el+'|'+r.attr;if(!map[key]){map[key]={el:r.el,attr:r.attr,b:r.b,f:r.f};order.push(key)}else map[key].f=r.f})});
+  order.forEach(function(k){var r=map[k];if(r.b===r.f)return;r.type=r.b===NA?'added':(r.f===NA?'removed':'modified');rows.push(r)});
+  return{lo:lo,hi:hi,chs:chs,rows:rows,s:sum(chs)};
+}
+/* ---- Simulated AI text, built from the sample data (demo only) ---- */
+function revRow(rows){return rows.filter(function(r){return r.attr==='Revision'})[0]}
+function aiSummary(c){
+  var tc=topKey(c.cats),pct=Math.round(c.cats[tc]/c.size*100),rv=revRow(c.rows);
+  return c.d+'. '+tc+' accounts for '+pct+'% of the '+num(c.size)+' affected elements. '+(c.r?c.r+' elements were removed; review before the next transmittal. ':'No elements were removed. ')+(rv?'Revision moved from '+(rv.b===NA?'none':rv.b)+' to '+rv.f+'.':'');
+}
+function aiWhy(c,all,f){
+  var tc=topKey(c.cats).toLowerCase();
+  if(f.k==='large'){var o=all.filter(function(x){return x!==c}),less=o.filter(function(x){return x.size<c.size}).length;return'Larger than '+Math.round(less/Math.max(1,o.length)*100)+'% of the other changes in this iModel (median '+medianSize(all)+' elements). Almost all of it is '+tc+' content.'}
+  if(f.k==='del')return'The '+c.r+' removed elements are mostly '+tc+' items, which fits a re-route after review. Check that none are referenced by an issued transmittal.';
+  return'Status changed together on '+c.sc+' elements in one run, which points to a bulk or scheduled update rather than individual edits.';
+}
+function aiImpact(c){
+  var tr=TRM[S.sel]||['TRM-007 (issued Nov 14, 2025)'];
+  return'Disciplines affected: '+Object.keys(c.cats).join(', ')+'. Transmittals that may need re-issuing: '+tr.join(', ')+'.';
+}
+function aiDigest(all){
+  var u=all.slice(0,seenN(S.sel)),s=sum(u),users=[];
+  u.forEach(function(c){if(users.indexOf(c.u)<0)users.push(c.u)});
+  var fl=u.filter(function(c){return flagsOf(c).length}).length;
+  return u.length+' change'+(u.length===1?'':'s')+' since you last looked ('+u.map(function(c){return c.vid}).join(', ')+'): +'+num(s.a)+' / ~'+num(s.m)+' / -'+num(s.r)+' elements, by '+users.join(' and ')+'. '+(fl?fl+' of them need attention.':'None need attention.');
+}
+function aiCompare(r){
+  var rv=r.rows.filter(function(x){return x.attr==='Revision'})[0],tc=topKey(aggCats(r.chs));
+  return'Between '+r.lo.rev+' and '+r.hi.rev+', '+r.chs.length+' change'+(r.chs.length===1?'':'s')+' touched '+num(r.s.a+r.s.m+r.s.r)+' elements ('+(tc?tc+' is the busiest discipline':'no activity')+'). '+(rv?'Revision moved from '+rv.b+' to '+rv.f+'.':'');
+}
+var QS=['What changed in piping since the last Named Version?','Who changed the most elements?','Which changes need attention?'];
+function askAns(i,all){
+  var idx=lastNvIdx(all),since=sinceNv(all),base=idx<0?'the first change':'Named Version "'+NV[all[idx].id].name+'"';
+  if(i===0){var l=since.filter(function(c){return c.cats.Piping}),s=sum(l);return{t:l.length?'Since '+base+', piping changed in '+l.length+' change'+(l.length===1?'':'s')+': +'+s.a+' added, ~'+s.m+' modified, -'+s.r+' removed.':'No piping changes since '+base+'.',ids:l.map(function(c){return c.id})}}
+  if(i===1){var tot={};all.forEach(function(c){tot[c.u]=(tot[c.u]||0)+c.size});var top=topKey(tot),mine=all.filter(function(c){return c.u===top});return{t:top+' changed the most elements ('+num(tot[top])+' across '+mine.length+' change'+(mine.length===1?'':'s')+').',ids:mine.map(function(c){return c.id})}}
+  var fl=all.filter(function(c){return flagsOf(c).length});
+  return{t:fl.length?fl.length+' change'+(fl.length===1?'':'s')+' need attention: '+fl.map(function(c){return c.vid+' ('+flagsOf(c).map(function(f){return f.s.toLowerCase()}).join(', ')+')'}).join('; ')+'.':'Nothing needs attention.',ids:fl.map(function(c){return c.id})};
+}
+/* ---- Small building blocks ---- */
+function rel(t){return'<i class="rel">'+t+'</i>'}
+function aiBlock(title,body){return'<div class="aib"><div class="aih"><span class="aitag">AI-generated</span>'+rel('AI')+'<b>'+title+'</b></div>'+body+'<div class="aif">Simulated output (debug) - not part of the feature.</div></div>'}
+function aiOff(what){return'<div class="aioff"><span class="aitag">AI</span> '+what+' Turn on AI features in the header to see these.</div>'}
+function mini(c){return'<span class="mini" title="+'+c.a+' added, ~'+c.m+' modified, -'+c.r+' removed"><i class="ad" style="flex:'+c.a+'"></i><i class="md" style="flex:'+c.m+'"></i><i class="rm" style="flex:'+c.r+'"></i></span>'}
+function brow(label,n,total,cls){return'<div class="brow"><span>'+esc(label)+'</span><span class="bar2"><i class="'+(cls||'')+'" style="width:'+Math.max(2,Math.round(n/Math.max(1,total)*100))+'%"></i></span><b>'+num(n)+'</b></div>'}
+function nvTag(cid){var n=NV[cid];return n?'<span class="nvtag">Named Version: '+esc(n.name)+'</span> ':''}
+function rangeChips(){return'<span class="sp"></span><span class="muted">Range</span>'+[['7d','Last 7 days'],['30d','Last 30 days'],['all','All']].map(function(r){return'<button class="chip'+(S.range===r[0]?' on':'')+'" data-range="'+r[0]+'" aria-pressed="'+(S.range===r[0])+'">'+r[1]+'</button>'}).join('')}
+function filterBar(all,withRange){
+  var inr=all.filter(inRange),nm=inr.filter(function(c){return NV[c.id]}).length;
+  return'<div class="vtool" role="group" aria-label="Filter changes"><button class="chip'+(S.vf==='all'?' on':'')+'" data-vf="all" aria-pressed="'+(S.vf==='all')+'">All changes ('+inr.length+')</button><button class="chip'+(S.vf==='named'?' on':'')+'" data-vf="named" aria-pressed="'+(S.vf==='named')+'">Named Versions only ('+nm+')</button>'+(withRange?rangeChips():'')+'</div>';
+}
+function cell(k,v,sub){return'<div><small>'+k+'</small><b>'+v+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'}
+function renderSummary(m,all,named){
+  var since=sinceNv(all),s=sum(since),i=lastNvIdx(all);
+  return'<div class="vsum" role="group" aria-label="iModel summary">'+cell('Status',esc(status(m).t))+cell('Changes',all.length)+cell('Named Versions',named.length)+cell('Last change',esc(all[0].t))
+   +cell('Since last Named Version',since.length+' change'+(since.length===1?'':'s')+', +'+num(s.a)+' / ~'+num(s.m)+' / -'+num(s.r)+' elements',i<0?'no Named Version yet':'after "'+esc(NV[all[i].id].name)+'"')+'</div>';
+}
+function renderTimeline(all){
+  var vis=all.filter(inRange),h='<div class="card2"><h3>Timeline'+'<span class="sp"></span>'+'</h3>';
+  h=h.replace('<span class="sp"></span></h3>','</h3>');
+  h='<div class="card2"><div class="tlh"><h3>Timeline of changes</h3>'+rangeChips()+'</div>';
+  if(!vis.length)return h+'<div class="empty" style="padding:24px 0"><b>No changes in this range</b>Choose a longer range.</div></div>';
+  var ages=vis.map(function(c){return c.ago}),maxA=Math.max.apply(null,ages),minA=Math.min.apply(null,ages),span=Math.max(1,maxA-minA),mx=Math.max.apply(null,vis.map(function(c){return c.size}));
+  h+='<div class="tl" role="group" aria-label="Changes over time. Bar height is the size of the change.">'+vis.map(function(c){
+    var left=4+(maxA-c.ago)/span*92,hgt=10+Math.sqrt(c.size/mx)*84;
+    return'<button class="tlb'+(S.cur===c.id?' cur':'')+'" style="left:'+left+'%;height:'+hgt+'px" data-cur="'+c.id+'" title="'+c.vid+' - '+esc(c.t)+' - '+num(c.size)+' elements" aria-label="'+c.vid+', '+esc(c.t)+', '+num(c.size)+' elements">'+(NV[c.id]?'<svg class="fl ico" width="16" height="16" viewBox="0 0 24 24"><path d="M5 21V3M5 4h12l-3 4 3 4H5"/></svg>':'')+'</button>'}).join('')+'</div>';
+  h+='<div class="tlx"><span>'+esc(vis[vis.length-1].t.split(' ').slice(0,3).join(' '))+'</span><span>Bar height = size of change. Flag = Named Version.</span><span>'+esc(vis[0].t.split(' ').slice(0,3).join(' '))+'</span></div></div>';
+  return h;
+}
+function renderFlags(all){
+  var fl=[],u=all.slice(0,seenN(S.sel));
+  all.forEach(function(c){flagsOf(c).forEach(function(f){fl.push({c:c,f:f})})});
+  var h='<div class="card2"><div class="vflags"><b>Needs attention</b>'+(fl.length?fl.map(function(x){return'<button class="fchip'+(x.f.al?' al':'')+'" data-cur="'+x.c.id+'">'+x.c.vid+' - '+esc(x.f.t)+'</button>'}).join(''):'<span class="muted">Nothing needs attention.</span>')
+   +'<span class="sp"></span><span class="seen">Since you last looked: <b>'+u.length+' change'+(u.length===1?'':'s')+'</b> ('+u.map(function(c){return c.vid}).join(', ')+')</span></div>';
+  if(S.ai){
+    var why=fl.map(function(x){return'<li><b>'+x.c.vid+'</b> '+esc(aiWhy(x.c,all,x.f))+'</li>'}).join('');
+    h+=aiBlock('Digest and flag explanations','<p>'+esc(aiDigest(all))+'</p>'+(why?'<ul class="facts">'+why+'</ul>':''));
+  }else h+=aiOff('Digest and flag explanations.');
+  return h+'</div>';
+}
+function renderCards(all){
+  var s=sum(sinceNv(all)),mx=Math.max(1,s.a,s.m,s.r),cats=aggCats(all),ct=0,fl=[];
+  Object.keys(cats).forEach(function(k){ct+=cats[k]});
+  all.forEach(function(c){flagsOf(c).forEach(function(f){fl.push({c:c,f:f})})});
+  var h='<div class="cards"><div class="card2"><h3>Change summary</h3><p class="muted" style="margin:0 0 8px">Since the last Named Version</p>'+brow('Added',s.a,mx,'ad')+brow('Modified',s.m,mx,'md')+brow('Removed',s.r,mx,'rm')+'</div>';
+  h+='<div class="card2"><h3>Changes by category</h3>'+Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}).map(function(k){return brow(k,cats[k],ct)}).join('')+'</div>';
+  h+='<div class="card2"><h3>Needs attention</h3>'+(fl.length?fl.map(function(x){return'<button class="fchip'+(x.f.al?' al':'')+'" data-cur="'+x.c.id+'">'+x.c.vid+' - '+esc(x.f.t)+'</button>'}).join(''):'<span class="muted">Nothing needs attention.</span>')+'<p class="muted" style="margin:8px 0 0">Since you last looked: '+seenN(S.sel)+' change'+(seenN(S.sel)===1?'':'s')+'</p></div>';
+  h+='<div class="card2"><h3>AI summary of the latest change '+rel('AI')+'</h3>'+(S.ai?'<div class="aib" style="margin:0"><div class="aih"><span class="aitag">AI-generated</span><b>'+all[0].vid+'</b></div><p style="margin:0">'+esc(aiSummary(all[0]))+'</p><div class="aif">Simulated output (debug) - not part of the feature.</div></div>':aiOff(''))+'</div></div>';
+  return h;
+}
+function renderAsk(all){
+  var h='<div class="card2"><h3>Ask this iModel '+rel('AI')+'</h3>';
+  if(!S.ai)return h+aiOff('')+'</div>';
+  h+='<div class="asks">'+QS.map(function(q,i){return'<button class="chip'+(S.ask===i?' on':'')+'" data-askq="'+i+'">'+esc(q)+'</button>'}).join('')+'</div>'
+   +'<div class="askrow"><input type="text" data-askfree="1" placeholder="Ask a question" aria-label="Ask this iModel"><button class="btn sm" data-askgo="1">Ask</button></div>';
+  if(S.ask!==null){
+    var a=askAns(S.ask,all);
+    h+=aiBlock(esc(QS[S.ask]),'<p style="margin:0">'+esc(a.t)+'</p>'+(a.ids.length?'<button class="btn ghost sm" style="margin-top:8px" data-hits="'+a.ids.join(',')+'">Select related changes ('+a.ids.length+')</button>':''));
   }
-  h+='</aside></div></div>';
-  $('page').innerHTML=h;
-}/* ---- Named Version dialog ---- */
+  return h+'</div>';
+}
+function flagTags(c){return flagsOf(c).map(function(f){return'<span class="ftag'+(f.al?' al':'')+'">'+f.s+'</span>'}).join('')}
+function changeList(rows,all,cur){
+  if(!all.length)return'<div class="empty"><b>No changes yet</b>Changes appear here when a file is uploaded or synchronized into this iModel.</div>';
+  if(!rows.length)return'<div class="empty"><b>'+(S.vf==='named'?'No Named Versions yet':'No changes in this range')+'</b>'+(S.vf==='named'?'Select a change and use "Mark as Named Version" to name it.':'Choose a longer range.')+'</div>';
+  return'<div class="vlist" role="table" aria-label="Changes"><div class="cr hd" role="row"><span></span><span></span><span>Version ID</span><span>Time</span><span>Description</span><span>Changes</span><span>What</span><span>Changed by</span></div>'+rows.map(function(c){
+    return'<div class="cr'+(NV[c.id]?' nv':'')+(cur&&cur.id===c.id?' cur':'')+(S.hits.indexOf(c.id)>=0?' hit':'')+'" role="row" tabindex="0" data-cur="'+c.id+'" aria-selected="'+(!!cur&&cur.id===c.id)+'"><span><input type="checkbox" data-tick="'+c.id+'" aria-label="Pick '+c.vid+' to compare"'+(S.tick.indexOf(c.id)>=0?' checked':'')+'></span><span class="dot"></span><span><b>'+c.vid+'</b></span><span>'+esc(c.t)+'</span><span>'+nvTag(c.id)+esc(c.d)+flagTags(c)+'</span><span>'+mini(c)+'<small class="muted">+'+num(c.a)+' ~'+num(c.m)+' -'+num(c.r)+'</small></span><span>'+esc(c.w)+'</span><span>'+esc(c.u)+'</span></div>';
+  }).join('')+'</div>';
+}
+function attrRows(rows){
+  var q=S.af.q.trim().toLowerCase();
+  return rows.filter(function(r){return S.af.types[r.type]&&(!S.af.attr||r.attr===S.af.attr)&&(!q||(ELS[r.el].n+' '+r.attr+' '+r.b+' '+r.f).toLowerCase().indexOf(q)>=0)});
+}
+function attrTable(rows){
+  var attrs=[];rows.forEach(function(r){if(attrs.indexOf(r.attr)<0)attrs.push(r.attr)});
+  if(S.af.attr&&attrs.indexOf(S.af.attr)<0)S.af.attr='';
+  if(!rows.length)return'<div class="empty" style="padding:24px 8px"><b>No attribute changes between these versions</b></div>';
+  var fr=attrRows(rows);
+  var h='<div class="vtool">'+['added','modified','removed'].map(function(t){return'<button class="chip'+(S.af.types[t]?' on':'')+'" data-atype="'+t+'" aria-pressed="'+!!S.af.types[t]+'">'+t.charAt(0).toUpperCase()+t.slice(1)+'</button>'}).join('')
+   +'<select data-aattr="1" aria-label="Attribute"><option value="">All attributes</option>'+attrs.map(function(a){return'<option'+(a===S.af.attr?' selected':'')+'>'+esc(a)+'</option>'}).join('')+'</select>'
+   +'<input type="search" data-aq="1" placeholder="Search element or value" aria-label="Search attribute changes" value="'+esc(S.af.q)+'" style="flex:1;min-width:120px"></div>';
+  if(!fr.length)return h+'<div class="empty" style="padding:24px 8px"><b>No attribute changes match the filters</b></div>';
+  return h+'<div class="tw"><table><thead><tr><th>Element</th><th>Attribute</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>'+fr.map(function(r){
+    return'<tr class="r'+(S.hl===r.el?' sel':'')+'" tabindex="0" data-hl="'+r.el+'"><td>'+esc(ELS[r.el].n)+'</td><td>'+esc(r.attr)+'</td><td>'+(r.b===NA?'&mdash;':'<span class="bef">'+esc(r.b)+'</span>')+'</td><td>'+(r.f===NA?'&mdash;':'<span class="aft">'+esc(r.f)+'</span>')+'</td><td><span class="ty '+r.type+'">'+r.type+'</span></td></tr>';
+  }).join('')+'</tbody></table></div>';
+}
+function viewerBox(rows){
+  var st={};
+  rows.forEach(function(r){var p=st[r.el];st[r.el]=(p==='removed'||r.type==='removed')?'removed':((p==='modified'||r.type==='modified')?'modified':'added')});
+  return'<div class="vbox" role="group" aria-label="Viewer placeholder">'+ELS.map(function(e,i){return'<button class="vb '+(st[i]||'none')+(S.hl===i?' hl':'')+'" style="left:'+e.x+'%;top:'+e.y+'%;width:'+e.w+'%;height:'+e.h+'%" data-hl="'+i+'" title="'+esc(e.n)+(st[i]?' ('+st[i]+')':'')+'">'+esc(e.n)+'</button>'}).join('')+'</div>'
+   +'<div class="legend"><span><i class="vb added"></i>Added</span><span><i class="vb modified"></i>Modified</span><span><i class="vb removed"></i>Removed</span><span class="muted">Viewer placeholder</span></div>';
+}
+function renderDetails(cur,all){
+  if(!cur)return'<aside class="vdet" aria-label="Change details"><div class="empty" style="padding:40px 12px"><b>Select a change to see details</b>Click a row in the list or a bar in the timeline.</div></aside>';
+  var n=nvOf(cur.id),tabs=['Overview','Categories','Attributes'];
+  var h='<aside class="vdet" aria-label="Change details"><h2>'+cur.vid+' <small class="muted">'+cur.rev+'</small></h2>'+(n?nvTag(cur.id):'<span class="muted">Not a Named Version</span>')
+   +'<div class="vtabs" role="tablist">'+tabs.map(function(t){return'<button role="tab" class="'+(S.tab===t?'on':'')+'" data-tab="'+t+'" aria-selected="'+(S.tab===t)+'">'+(t==='Categories'?'Changes by category':t==='Attributes'?'Attribute changes':t)+'</button>'}).join('')+'</div>';
+  if(S.tab==='Overview'){
+    h+='<dl><dt>Time</dt><dd>'+esc(cur.t)+'</dd><dt>Description</dt><dd>'+esc(cur.d)+'</dd><dt>What</dt><dd>'+esc(cur.w)+'</dd><dt>Changed by</dt><dd>'+esc(cur.u)+'</dd><dt>Elements</dt><dd>+'+num(cur.a)+' added, ~'+num(cur.m)+' modified, -'+num(cur.r)+' removed</dd>'+(n&&n.desc?'<dt>Named Version description</dt><dd>'+esc(n.desc)+'</dd>':'')+'</dl>'
+     +'<div class="vact">'+(n?'<button class="btn ghost sm" data-rename="'+cur.id+'">Rename</button><button class="btn ghost sm" data-unname="'+cur.id+'">Remove Named Version</button>':'<button class="btn sm" data-mark="'+cur.id+'">Mark as Named Version</button>')+'</div>';
+    var fl=flagsOf(cur);
+    if(fl.length)h+='<div class="vflags" style="margin-top:10px">'+fl.map(function(f){return'<span class="fchip'+(f.al?' al':'')+'">'+esc(f.t)+'</span>'}).join('')+'</div>';
+    if(S.ai){
+      h+=aiBlock('Summary','<p style="margin:0">'+esc(aiSummary(cur))+'</p>')+aiBlock('Impact and risk','<p style="margin:0">'+esc(aiImpact(cur))+'</p>');
+      if(fl.length)h+=aiBlock('Why this was flagged','<ul class="facts">'+fl.map(function(f){return'<li><b>'+esc(f.s)+'</b> '+esc(aiWhy(cur,all,f))+'</li>'}).join('')+'</ul>');
+    }else h+=aiOff('Summary, impact and flag explanations.');
+  }else if(S.tab==='Categories'){
+    var cs=cur.cats,tot=cur.size;
+    h+='<div style="margin-top:12px">'+Object.keys(cs).sort(function(a,b){return cs[b]-cs[a]}).map(function(k){return brow(k,cs[k],tot)}).join('')+'</div><p class="muted">Share of the '+num(tot)+' elements in this change, by discipline.</p>';
+  }else h+='<div style="margin-top:12px">'+attrTable(cur.rows)+'</div>';
+  return h+'<div style="margin-top:14px">'+viewerBox(cur.rows)+'</div></aside>';
+}
+function renderCompare(x,y,closable){
+  var h='<div class="card2"><div class="tlh"><h3>'+(x&&y&&x!==y?'Compare '+cmpOf(chg(S.sel),x,y).lo.rev+' to '+cmpOf(chg(S.sel),x,y).hi.rev:'Compare versions')+'</h3><span class="sp"></span>'+(closable?'<button class="btn ghost sm" data-cmp-clear="1">Close compare</button>':'')+'</div>';
+  if(!x||!y||x===y)return h+'<div class="empty" style="padding:24px 8px"><b>Pick two different versions</b>Choose a start and an end version.</div></div>';
+  var r=cmpOf(chg(S.sel),x,y);
+  h+='<p class="muted" style="margin:0 0 10px">'+r.lo.vid+' ('+esc(r.lo.t)+') to '+r.hi.vid+' ('+esc(r.hi.t)+')</p><div class="vsum" style="margin-bottom:12px">'+cell('Changes',r.chs.length)+cell('Added',num(r.s.a))+cell('Modified',num(r.s.m))+cell('Removed',num(r.s.r))+cell('Attribute changes',r.rows.length)+'</div>';
+  h+=S.ai?aiBlock('Compare summary','<p style="margin:0">'+esc(aiCompare(r))+'</p>'):aiOff('Compare summary.');
+  h+='<div class="cmpgrid"><div>'+attrTable(r.rows)+'</div><div>'+viewerBox(r.rows)+'</div></div></div>';
+  return h;
+}
+function cmpArea(all){
+  if(S.tick.length===1)return'<div class="cbar muted">Tick one more change to compare.</div>';
+  if(S.tick.length<2)return'';
+  var x=byId(all,S.tick[0]),y=byId(all,S.tick[1]);
+  if(S.cmpOpen)return renderCompare(x,y,true);
+  var lo=x.k<y.k?x:y,hi=x.k<y.k?y:x;
+  return'<div class="cbar"><b>Compare '+lo.rev+' to '+hi.rev+'</b><button class="btn sm" data-cmp-open="1">Open compare</button><button class="btn ghost sm" data-cmp-clear="1">Clear</button></div>';
+}
+function pickers(all,x,y){
+  function opts(sel){return all.map(function(c){return'<option value="'+c.id+'"'+(c.id===sel?' selected':'')+'>'+c.rev+' - '+c.vid+' - '+esc(c.t.split(' ').slice(0,3).join(' '))+'</option>'}).join('')}
+  return'<div class="card2 pick"><label>From <select data-cpick="from" aria-label="From version">'+opts(x.id)+'</select></label><label>To <select data-cpick="to" aria-label="To version">'+opts(y.id)+'</select></label></div>';
+}
+var LNAME={A:'Timeline first',B:'Insight cards on top',C:'Compare-centric'};
+function renderVersion(){
+  var m=M[S.sel],all=chg(S.sel),named=all.filter(function(c){return NV[c.id]});
+  var rows=all.filter(inRange).filter(function(c){return S.vf==='all'||NV[c.id]}),cur=byId(all,S.cur);
+  var h='<div class="vwrap L'+S.layout+'"><div class="crumb"><a href="#" data-home="1">&larr; Manage iModel</a></div><div class="vhead"><h1>Manage version - '+esc(m.name)+rel('TBD')+'</h1>'
+   +'<div class="seg" role="group" aria-label="Layout"><span class="muted">Layout</span><span class="sb">'+['A','B','C'].map(function(l){return'<button data-layout="'+l+'" class="'+(S.layout===l?'on':'')+'" aria-pressed="'+(S.layout===l)+'" title="'+LNAME[l]+'">'+l+'</button>'}).join('')+'</span><span class="muted">'+LNAME[S.layout]+'</span></div></div>';
+  h+=renderSummary(m,all,named);
+  if(S.layout==='C'){
+    if(!byId(all,S.ct))S.ct=all[0].id;
+    if(!byId(all,S.cf))S.cf=all[1].id;
+    var cf=byId(all,S.cf),ct=byId(all,S.ct);
+    h+=pickers(all,cf,ct)+'<div class="vC"><div>'+renderFlags(all)+renderCompare(cf,ct,false)+renderAsk(all)+'</div><div>'+filterBar(all,true)+changeList(rows,all,cur)+renderDetails(cur,all)+'</div></div>';
+  }else{
+    h+=(S.layout==='A'?renderTimeline(all)+renderFlags(all):renderCards(all))+renderAsk(all)+cmpArea(all)
+     +'<div class="vpane"><div>'+filterBar(all,S.layout==='B')+changeList(rows,all,cur)+'</div>'+renderDetails(cur,all)+'</div>';
+  }
+  $('page').innerHTML=h+'</div>';
+}
+function sugRow(cid){return S.ai?'<div class="sugrow"><button class="btn ghost sm" data-suggest="'+cid+'">Suggest name '+rel('AI')+'</button><span id="dlgSug" class="muted"></span></div>':''}
+
+/* ---- Named Version dialog ---- */
+function suggest(cid){
+  var c=byId(chg(+cid.split('-')[0]),cid);if(!c)return;
+  S.sug=$('dlgName').value;
+  $('dlgName').value=(c.d+' ('+c.vid+')').slice(0,60);
+  $('dlgSug').innerHTML='AI suggestion - edit it before saving. <button class="link" data-undo-sug="1" style="background:none;border:0;text-decoration:underline;padding:0">Undo suggestion</button>';
+  checkDlg(cid,true);$('dlgName').focus();
+}
 var dlgTrigger=null;
 function nameError(v,cid){
   v=v.trim();if(!v)return'Enter a name for this Named Version.';
@@ -274,7 +541,7 @@ function openDlg(mode,cid){
   var n=NV[cid],host=$('dlgHost');dlgTrigger=document.activeElement;
   host.innerHTML='<div class="ovl"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h2 id="dlgT">'+(mode==='rename'?'Rename Named Version':'Mark as Named Version')+'</h2>'
    +'<label>Name <input type="text" id="dlgName" maxlength="60" value="'+esc(n?n.name:'')+'" aria-describedby="dlgErr"><span class="err" id="dlgErr" role="alert"></span></label>'
-   +'<label>Description <span class="o">(optional)</span><textarea id="dlgDesc" rows="3" maxlength="200">'+esc(n?n.desc:'')+'</textarea></label>'
+   +sugRow(cid)+'<label>Description <span class="o">(optional)</span><textarea id="dlgDesc" rows="3" maxlength="200">'+esc(n?n.desc:'')+'</textarea></label>'
    +'<div class="acts"><button class="btn ghost" data-dlg-cancel="1">Cancel</button><button class="btn" id="dlgSave" data-dlg-save="'+cid+'" data-mode="'+mode+'" disabled title="Enter a name to save">Save</button></div></div></div>';
   $('dlgName').focus();
   if(n)checkDlg(cid,false);
@@ -295,13 +562,13 @@ function removeNv(cid){
   toast('Removed Named Version "'+prev.name+'"',function(){NV[cid]=prev;if(S.page==='version')renderVersion()});
 }function render(){renderRail();if(S.page==='version'&&M[S.sel])renderVersion();else renderList()}
 function go(page,id){
-  S.page=page;S.sel=id==null?null:id;S.menu=null;S.vf='all';S.cur=null;
-  var h=page==='version'?'#version/'+id:'#';
+  S.page=page;S.sel=id==null?null:id;S.menu=null;S.vf='all';S.cur=null;S.tick=[];S.cmpOpen=false;S.hl=null;S.ask=null;S.hits=[];S.range='all';S.tab='Overview';S.cf=null;S.ct=null;S.af={types:{added:1,modified:1,removed:1},attr:'',q:''};
+  var h=page==='version'?'#version/'+id+(S.layout==='A'?'':'?layout='+S.layout):'#';
   if(location.hash!==h&&!(h==='#'&&!location.hash))history.pushState(null,'',h==='#'?location.pathname+location.search:h);
   render();$('page').scrollTop=0;
 }
 function fromHash(){
-  var m=/^#version\/(\d+)$/.exec(location.hash);
+  var m=/^#version\/(\d+)(?:\?layout=([ABC]))?$/.exec(location.hash);if(m&&m[2])S.layout=m[2];
   if(m&&M[+m[1]]){S.page='version';S.sel=+m[1]}else{S.page='list';S.sel=null}
   S.menu=null;render();
 }
@@ -311,6 +578,19 @@ document.addEventListener('click',function(e){
   if(t.closest('[data-dlg-cancel]')){closeDlg();return}
   var sv=t.closest('[data-dlg-save]');if(sv){saveDlg(sv.dataset.dlgSave,sv.dataset.mode);return}
   var vf=t.closest('[data-vf]');if(vf){S.vf=vf.dataset.vf;renderVersion();return}
+  var lay=t.closest('[data-layout]');if(lay){S.layout=lay.dataset.layout;history.replaceState(null,'',location.pathname+location.search+'#version/'+S.sel+(S.layout==='A'?'':'?layout='+S.layout));renderVersion();return}
+  var rg=t.closest('[data-range]');if(rg){S.range=rg.dataset.range;renderVersion();return}
+  var tk=t.closest('[data-tick]');if(tk){var tid=tk.dataset.tick,ti=S.tick.indexOf(tid);if(ti>=0)S.tick.splice(ti,1);else{S.tick.push(tid);if(S.tick.length>2)S.tick.shift()}S.cmpOpen=false;renderVersion();return}
+  if(t.closest('[data-cmp-open]')){S.cmpOpen=true;renderVersion();return}
+  if(t.closest('[data-cmp-clear]')){S.tick=[];S.cmpOpen=false;renderVersion();return}
+  var tb=t.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;renderVersion();return}
+  var at=t.closest('[data-atype]');if(at){S.af.types[at.dataset.atype]=S.af.types[at.dataset.atype]?0:1;renderVersion();return}
+  var aq=t.closest('[data-askq]');if(aq){S.ask=+aq.dataset.askq;S.hits=[];renderVersion();return}
+  if(t.closest('[data-askgo]')){toast('Not part of this prototype yet');return}
+  var ht=t.closest('[data-hits]');if(ht){S.hits=ht.dataset.hits.split(',');S.cur=S.hits[0];S.tab='Overview';renderVersion();return}
+  var hl=t.closest('[data-hl]');if(hl){var hv=+hl.dataset.hl;S.hl=S.hl===hv?null:hv;renderVersion();return}
+  var sg=t.closest('[data-suggest]');if(sg){suggest(sg.dataset.suggest);return}
+  if(t.closest('[data-undo-sug]')){$('dlgName').value=S.sug||'';$('dlgSug').textContent='';checkDlg($('dlgSave').dataset.dlgSave,true);$('dlgName').focus();return}
   var cu=t.closest('[data-cur]');if(cu){S.cur=cu.dataset.cur;renderVersion();var rr=document.querySelector('[data-cur="'+S.cur+'"]');if(rr)rr.focus();return}
   var mk=t.closest('[data-mark]');if(mk){openDlg('new',mk.dataset.mark);return}
   var rn=t.closest('[data-rename]');if(rn){openDlg('rename',rn.dataset.rename);return}
@@ -325,14 +605,20 @@ document.addEventListener('click',function(e){
   if(S.menu!==null){S.menu=null;renderList()}
 });
 document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-askfree]')){toast('Not part of this prototype yet');return}
   if(dlgHost.firstChild&&!cmOn){if(e.key==='Escape'){closeDlg();return}if(e.key==='Enter'&&e.target.id==='dlgName'){var b=dlgSave;if(!b.disabled)b.click();return}}
   if(e.key==='Escape'&&S.menu!==null&&!cmOn){var id=S.menu;S.menu=null;renderList();var b=document.querySelector('[data-dots="'+id+'"]');if(b)b.focus()}
 });
 document.addEventListener('input',function(e){
+  if(e.target.matches&&e.target.matches('[data-aq]')){var qs=[].slice.call(document.querySelectorAll('[data-aq]')),qi=qs.indexOf(e.target),qp=e.target.selectionStart;S.af.q=e.target.value;renderVersion();var qn=document.querySelectorAll('[data-aq]')[qi];if(qn){qn.focus();qn.setSelectionRange(qp,qp)}return}
   if(e.target.id==='dlgName'){checkDlg(dlgSave.dataset.dlgSave,true);return}
   if(e.target.id==='q'){S.q=e.target.value;S.menu=null;var p=e.target.selectionStart;renderList();var n=$('q');n.focus();n.setSelectionRange(p,p)}
 });
-document.addEventListener('change',function(e){if(e.target.id==='relOn')document.body.classList.toggle('rel-on',e.target.checked)});
+document.addEventListener('change',function(e){var ct=e.target;
+  if(ct.id==='aiOn'){S.ai=ct.checked;if(S.page==='version'&&M[S.sel])renderVersion();toast(S.ai?'AI features on (simulated)':'AI features off');return}
+  if(ct.matches&&ct.matches('[data-aattr]')){S.af.attr=ct.value;renderVersion();return}
+  if(ct.matches&&ct.matches('[data-cpick]')){if(ct.dataset.cpick==='from')S.cf=ct.value;else S.ct=ct.value;renderVersion();return}
+  if(e.target.id==='relOn')document.body.classList.toggle('rel-on',e.target.checked)});
 window.addEventListener('popstate',fromHash);
 
 /* ---- Comment mode: click an element to open a prefilled GitHub issue ---- */
