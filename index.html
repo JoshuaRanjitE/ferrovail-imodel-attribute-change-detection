@@ -89,8 +89,8 @@ body.cm-on,body.cm-on *{cursor:crosshair!important}body.cm-on .cm-toggle{cursor:
 .vtool{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .chip{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:3px 12px;font-size:12px}
 .chip.on{background:var(--btn);color:#fff;border-color:var(--btn)}
-.vlist{background:var(--bg);border:1px solid var(--soft-line);border-radius:4px;max-width:1400px}
-.vr{display:grid;grid-template-columns:20px 70px 160px minmax(0,1.2fr) minmax(0,1.5fr) 150px 160px;gap:14px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--soft-line)}
+.vlist{background:var(--bg);border:1px solid var(--soft-line);border-radius:4px;max-width:none}
+.vr{display:grid;grid-template-columns:20px 70px 150px minmax(0,1.3fr) minmax(0,1.2fr) 140px;gap:14px;align-items:start;padding:12px 14px;border-bottom:1px solid var(--soft-line)}
 .vr:last-child{border-bottom:0}.vr.hd{background:var(--panel);font-weight:700;align-items:center}
 .vr.nv{background:var(--panel)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--btn);margin-top:3px}.vr.nv .dot{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--btn);width:12px;height:12px}
@@ -105,7 +105,17 @@ body.cm-on,body.cm-on *{cursor:crosshair!important}body.cm-on .cm-toggle{cursor:
 .dlg .err{color:var(--alert);font-weight:400;min-height:16px;font-size:12px}
 .dlg .acts{display:flex;gap:8px;justify-content:flex-end}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-@media (max-width:900px){.vr{grid-template-columns:20px 1fr}.vr.hd{display:none}}@media print{.cm-toggle,.cm-hl{display:none!important}}
+@media (max-width:900px){.vr{grid-template-columns:20px 1fr}.vr.hd{display:none}}.vwrap{max-width:1500px;margin:0 auto}
+.vsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--soft-line);border-radius:4px;background:var(--bg);margin-bottom:14px}
+.vsum>div{padding:10px 14px;border-right:1px solid var(--soft-line)}.vsum>div:last-child{border-right:0}
+.vsum small{display:block;color:var(--muted);margin-bottom:2px}.vsum b{font-weight:600}
+.vpane{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.vdet{background:var(--bg);border:1px solid var(--soft-line);border-radius:4px;padding:16px;position:sticky;top:0}
+.vdet h2{margin:0 0 6px;font-size:16px}.vdet dl{margin:14px 0}.vdet dt{color:var(--muted);font-size:11px;margin-top:10px}.vdet dd{margin:2px 0 0}
+.muted{color:var(--muted)}
+.vr.sel-able{cursor:pointer}.vr.sel-able:hover{background:var(--panel)}.vr.cur{background:var(--sel);box-shadow:inset 3px 0 0 var(--line)}
+@media (max-width:1500px){.vr{grid-template-columns:20px 70px 150px minmax(0,1fr)!important}.vr>span:nth-child(5),.vr>span:nth-child(6){display:none}}
+@media (max-width:1000px){.vpane{grid-template-columns:1fr}.vdet{position:static}.vsum{grid-template-columns:repeat(2,1fr)}}@media print{.cm-toggle,.cm-hl{display:none!important}}
 @media (max-width:900px){.lr{grid-template-columns:44px 1fr 32px}.lr .ds,.lr .stt{display:none}.lr.hd{display:none}}
 </style>
 </head>
@@ -178,7 +188,7 @@ var M=[
  ['Precheck','',0,0,'none']
 ].map(function(r,i){return{id:i,name:r[0],desc:r[1],comp:!!r[2],img:!!r[3],s:r[4],date:r[5]||''}});
 var MENU=[['Manage content','content'],['Manage version','version'],['Export to IFC','ifc'],['Edit','edit'],['Set Access','key'],['Delete','trash']];
-var S={view:'grid',q:'',menu:null,page:'list',sel:null,vf:'all'},NV={};
+var S={view:'grid',q:'',menu:null,page:'list',sel:null,vf:'all',cur:null},NV={};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(m,undo){var o=document.querySelector('.toast');if(o)o.remove();var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');var s=document.createElement('span');s.textContent=m;t.appendChild(s);var tm=setTimeout(function(){t.remove()},undo?6000:3200);if(undo){var b=document.createElement('button');b.type='button';b.textContent='Undo';b.addEventListener('click',function(){clearTimeout(tm);t.remove();undo()});t.appendChild(b)}document.body.appendChild(t)}
@@ -233,18 +243,27 @@ function changesFor(id){
 }
 function nvOf(cid){return NV[cid]}
 function renderVersion(){
-  var m=M[S.sel],all=changesFor(S.sel),named=all.filter(function(c){return nvOf(c.id)}),rows=S.vf==='named'?named:all;
-  var h='<div class="crumb"><a href="#" data-home="1">&larr; Manage iModel</a></div><h1>Manage version - '+esc(m.name)+'<i class="rel">TBD</i></h1>'
-   +'<div class="vtool" role="group" aria-label="Filter changes"><button class="chip'+(S.vf==='all'?' on':'')+'" data-vf="all" aria-pressed="'+(S.vf==='all')+'">All changes ('+all.length+')</button><button class="chip'+(S.vf==='named'?' on':'')+'" data-vf="named" aria-pressed="'+(S.vf==='named')+'">Named Versions only ('+named.length+')</button></div>';
+  var m=M[S.sel],all=changesFor(S.sel),named=all.filter(function(c){return nvOf(c.id)}),rows=S.vf==='named'?named:all,st=status(m);
+  var cur=all.filter(function(c){return c.id===S.cur})[0]||null;
+  var h='<div class="vwrap"><div class="crumb"><a href="#" data-home="1">&larr; Manage iModel</a></div><h1>Manage version - '+esc(m.name)+'<i class="rel">TBD</i></h1>'
+   +'<div class="vsum" role="group" aria-label="iModel summary"><div><small>Status</small><b>'+esc(st.t)+'</b></div><div><small>Changes</small><b>'+all.length+'</b></div><div><small>Named Versions</small><b>'+named.length+'</b></div><div><small>Last change</small><b>'+(all.length?esc(all[0].t):'&mdash;')+'</b></div></div>'
+   +'<div class="vtool" role="group" aria-label="Filter changes"><button class="chip'+(S.vf==='all'?' on':'')+'" data-vf="all" aria-pressed="'+(S.vf==='all')+'">All changes ('+all.length+')</button><button class="chip'+(S.vf==='named'?' on':'')+'" data-vf="named" aria-pressed="'+(S.vf==='named')+'">Named Versions only ('+named.length+')</button></div><div class="vpane"><div>';
   if(!all.length)h+='<div class="empty"><b>No changes yet</b>Changes appear here when a file is uploaded or synchronized into this iModel.</div>';
-  else if(!rows.length)h+='<div class="empty"><b>No Named Versions yet</b>Use "Mark as Named Version" on a change to name it.</div>';
-  else h+='<div class="vlist" role="table" aria-label="Changes"><div class="vr hd" role="row"><span></span><span>Version ID</span><span>Time</span><span>Description</span><span>What</span><span>Changed by</span><span></span></div>'+rows.map(function(c){
+  else if(!rows.length)h+='<div class="empty"><b>No Named Versions yet</b>Select a change and use "Mark as Named Version" to name it.</div>';
+  else h+='<div class="vlist" role="table" aria-label="Changes"><div class="vr hd" role="row"><span></span><span>Version ID</span><span>Time</span><span>Description</span><span>What</span><span>Changed by</span></div>'+rows.map(function(c){
     var n=nvOf(c.id);
-    return'<div class="vr'+(n?' nv':'')+'" role="row"><span class="dot"></span><span><b>'+c.vid+'</b></span><span>'+esc(c.t)+'</span><span>'+(n?'<span class="nvtag">Named Version: '+esc(n.name)+'</span><br>':'')+esc(c.d)+(n&&n.desc?'<small>'+esc(n.desc)+'</small>':'')+'</span><span>'+esc(c.w)+'</span><span>'+esc(c.u)+'</span>'
-     +'<span class="vact">'+(n?'<button class="btn ghost sm" data-rename="'+c.id+'">Rename</button><button class="btn ghost sm" data-unname="'+c.id+'">Remove Named Version</button>':'<button class="btn ghost sm" data-mark="'+c.id+'">Mark as Named Version</button>')+'</span></div>'}).join('')+'</div>';
+    return'<div class="vr sel-able'+(n?' nv':'')+(cur&&cur.id===c.id?' cur':'')+'" role="row" tabindex="0" data-cur="'+c.id+'" aria-selected="'+(!!cur&&cur.id===c.id)+'"><span class="dot"></span><span><b>'+c.vid+'</b></span><span>'+esc(c.t)+'</span><span>'+(n?'<span class="nvtag">Named Version: '+esc(n.name)+'</span><br>':'')+esc(c.d)+'</span><span>'+esc(c.w)+'</span><span>'+esc(c.u)+'</span></div>'}).join('')+'</div>';
+  h+='</div><aside class="vdet" aria-label="Change details">';
+  if(!cur)h+='<div class="empty" style="padding:40px 12px"><b>Select a change to see details</b>Click a row in the list.</div>';
+  else{
+    var n2=nvOf(cur.id);
+    h+='<h2>'+cur.vid+'</h2>'+(n2?'<span class="nvtag">Named Version: '+esc(n2.name)+'</span>':'<span class="muted">Not a Named Version</span>')
+     +'<dl><dt>Time</dt><dd>'+esc(cur.t)+'</dd><dt>Description</dt><dd>'+esc(cur.d)+'</dd><dt>What</dt><dd>'+esc(cur.w)+'</dd><dt>Changed by</dt><dd>'+esc(cur.u)+'</dd>'+(n2&&n2.desc?'<dt>Named Version description</dt><dd>'+esc(n2.desc)+'</dd>':'')+'</dl>'
+     +'<div class="vact">'+(n2?'<button class="btn ghost sm" data-rename="'+cur.id+'">Rename</button><button class="btn ghost sm" data-unname="'+cur.id+'">Remove Named Version</button>':'<button class="btn sm" data-mark="'+cur.id+'">Mark as Named Version</button>')+'</div>';
+  }
+  h+='</aside></div></div>';
   $('page').innerHTML=h;
-}
-/* ---- Named Version dialog ---- */
+}/* ---- Named Version dialog ---- */
 var dlgTrigger=null;
 function nameError(v,cid){
   v=v.trim();if(!v)return'Enter a name for this Named Version.';
@@ -276,7 +295,7 @@ function removeNv(cid){
   toast('Removed Named Version "'+prev.name+'"',function(){NV[cid]=prev;if(S.page==='version')renderVersion()});
 }function render(){renderRail();if(S.page==='version'&&M[S.sel])renderVersion();else renderList()}
 function go(page,id){
-  S.page=page;S.sel=id==null?null:id;S.menu=null;S.vf='all';
+  S.page=page;S.sel=id==null?null:id;S.menu=null;S.vf='all';S.cur=null;
   var h=page==='version'?'#version/'+id:'#';
   if(location.hash!==h&&!(h==='#'&&!location.hash))history.pushState(null,'',h==='#'?location.pathname+location.search:h);
   render();$('page').scrollTop=0;
@@ -292,6 +311,7 @@ document.addEventListener('click',function(e){
   if(t.closest('[data-dlg-cancel]')){closeDlg();return}
   var sv=t.closest('[data-dlg-save]');if(sv){saveDlg(sv.dataset.dlgSave,sv.dataset.mode);return}
   var vf=t.closest('[data-vf]');if(vf){S.vf=vf.dataset.vf;renderVersion();return}
+  var cu=t.closest('[data-cur]');if(cu){S.cur=cu.dataset.cur;renderVersion();var rr=document.querySelector('[data-cur="'+S.cur+'"]');if(rr)rr.focus();return}
   var mk=t.closest('[data-mark]');if(mk){openDlg('new',mk.dataset.mark);return}
   var rn=t.closest('[data-rename]');if(rn){openDlg('rename',rn.dataset.rename);return}
   var un=t.closest('[data-unname]');if(un){removeNv(un.dataset.unname);return}
